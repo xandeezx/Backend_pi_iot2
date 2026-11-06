@@ -1,0 +1,36 @@
+/* ---------- Tela de entrada (demonstrativa) ----------
+   Só o formulário, sobre um fundo sóbrio feito com os tokens do sistema: brilho suave da cor de destaque
+   e uma grade fina (lembra um gráfico de dados) que esmaece para as bordas. Funciona nos dois temas. */
+.vs-bare { min-height: 100dvh; background: var(--vs-bg); color: var(--vs-text); }
+.vs-login { position: relative; isolation: isolate; min-height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.vs-login::before { content: ""; position: absolute; inset: 0; z-index: -2;
+  background:
+    radial-gradient(60% 50% at 12% 8%, color-mix(in srgb, var(--vs-accent) 16%, transparent), transparent 70%),
+    radial-gradient(55% 45% at 92% 96%, color-mix(in srgb, var(--vs-info) 11%, transparent), transparent 70%); }
+.vs-login::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--vs-text) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--vs-text) 7%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 20%, transparent 78%); }
+.vs-login__top { position: absolute; top: 20px; right: 24px; }
+.vs-login__stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 72px 20px 40px; }
+.vs-login__card { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px; padding: 32px; background: var(--vs-surface); border: 1px solid var(--vs-border-strong); border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, .28), 0 2px 0 color-mix(in srgb, var(--vs-accent) 55%, transparent) inset; }
+.vs-login__brand { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.vs-login__title { margin: 4px 0 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.vs-login__lead { margin: -8px 0 0; font-size: 13.5px; color: var(--vs-text-3); }
+.vs-login__notice { margin: 0; padding: 10px 12px; font-size: 12px; line-height: 1.5; color: var(--vs-text-2); background: var(--vs-bg); border: 1px solid var(--vs-border); border-left: 3px solid var(--vs-accent); border-radius: 6px; }
+.vs-login__pw { position: relative; }
+.vs-login__eye { position: absolute; right: 0; top: -5px; min-height: 28px; display: inline-flex; align-items: center; background: none; border: 0; padding: 0 2px; font: inherit; font-size: 12px; color: var(--vs-accent); cursor: pointer; }
+.vs-login__eye:hover { text-decoration: underline; }
+.vs-login__profiles { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.vs-login__profiles legend { padding: 0; margin-bottom: 8px; font-size: 12.5px; font-weight: 500; color: var(--vs-text-2); }
+.vs-login__submit { width: 100%; padding: 12px 16px; font-size: 14px; }
+.vs-login__foot { margin: 0; text-align: center; font-size: 11.5px; color: var(--vs-text-3); }
+.vs-login__tagline { margin: 0; text-align: center; font-size: 12px; letter-spacing: .01em; color: var(--vs-text-3); }
+@media (max-width: 767px) {
+  .vs-login__stage { justify-content: flex-start; padding: 64px 16px 28px; }
+  .vs-login__card { padding: 24px 20px; border-radius: 14px; }
+  .vs-login::after { background-size: 40px 40px; }
+}

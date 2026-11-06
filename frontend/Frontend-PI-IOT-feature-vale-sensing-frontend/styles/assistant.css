@@ -1,0 +1,99 @@
+/* Vale Sensing — assistente virtual (em preparação) e central de notificações (demonstrativa). Só tokens --vs-*. */
+
+/* ---------- Central de notificações ---------- */
+.vs-notif { position: relative; flex: none; }
+.vs-notif__btn { position: relative; }
+.vs-notif__badge { position: absolute; top: -5px; right: -5px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--vs-accent); color: var(--vs-on-accent); font-family: var(--vs-font-mono); font-size: 9.5px; font-weight: 700; line-height: 16px; text-align: center; }
+.vs-notif__panel { position: absolute; z-index: 45; right: 0; top: calc(100% + 6px); width: 380px; max-width: calc(100vw - 24px); max-height: min(560px, calc(100dvh - 90px)); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px; background: var(--vs-elevated); border: 1px solid var(--vs-border-strong); border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .35); outline: none; animation: vs-as-in .16s ease-out; }
+.vs-notif__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.vs-notif__title { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.vs-notif__link { background: none; border: 0; padding: 2px 0; font: inherit; font-size: 12px; color: var(--vs-accent); cursor: pointer; text-decoration: none; }
+.vs-notif__link:hover:not(:disabled) { text-decoration: underline; }
+.vs-notif__link:disabled { color: var(--vs-text-muted); cursor: default; }
+.vs-notif__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.vs-notif__chip { border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 11.5px; border: 1px solid var(--vs-border-control); background: transparent; color: var(--vs-text-2); cursor: pointer; }
+.vs-notif__chip:hover { background: var(--vs-raised); }
+.vs-notif__chip[aria-pressed="true"] { border-color: var(--vs-accent); color: var(--vs-text); background: var(--vs-raised); }
+.vs-notif__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.vs-notif__item { display: flex; gap: 10px; padding: 10px 4px; border-top: 1px solid var(--vs-border); }
+.vs-notif__item:first-child { border-top: 0; }
+.vs-notif__dot { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: transparent; border: 1.5px solid var(--vs-border-control); }
+.vs-notif__item.is-unread .vs-notif__dot { background: var(--vs-accent); border-color: var(--vs-accent); }
+.vs-notif__body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.vs-notif__itemtitle { margin: 0; font-size: 13px; line-height: 1.35; font-weight: 400; color: var(--vs-text-2); }
+.vs-notif__item.is-unread .vs-notif__itemtitle { font-weight: 600; color: var(--vs-text); }
+.vs-notif__text { margin: 0; font-size: 12px; line-height: 1.45; color: var(--vs-text-3); }
+.vs-notif__meta { margin: 0; font-size: 11px; color: var(--vs-text-3); }
+.vs-notif__actions { display: flex; gap: 14px; margin-top: 2px; }
+.vs-notif__empty { margin: 0; padding: 18px 4px; text-align: center; font-size: 12.5px; color: var(--vs-text-3); }
+.vs-notif__foot { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--vs-border); }
+.vs-notif__note { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--vs-text-3); }
+.vs-notif__foot .vs-notif__link { align-self: flex-start; }
+.vs-notif__btn:focus-visible, .vs-notif__chip:focus-visible, .vs-notif__link:focus-visible { outline: 2px solid var(--vs-accent); outline-offset: 2px; }
+
+/* ---------- Assistente virtual ---------- */
+.vs-as__fab { position: fixed; z-index: 30; right: 24px; bottom: 24px; width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 0; cursor: pointer; background: var(--vs-accent); color: var(--vs-on-accent); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+.vs-as__fab:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .4); filter: brightness(1.06); }
+.vs-as__fab:active { transform: scale(.95); }
+.vs-as__fab:focus-visible { outline: 2px solid var(--vs-text); outline-offset: 3px; }
+.vs-as__fab[aria-expanded="true"] { filter: brightness(.92); }
+
+/* Reserva espaço no fim de cada página para que o conteúdo role até ficar livre do botão flutuante. */
+.vs-main > .vs-page { padding-bottom: 88px; }
+.vs-as__scrim { display: none; }
+.vs-as__panel { position: fixed; z-index: 60; right: 24px; bottom: 92px; width: 384px; max-width: calc(100vw - 32px); height: min(600px, calc(100dvh - 120px)); display: flex; flex-direction: column; background: var(--vs-elevated); border: 1px solid var(--vs-border-strong); border-radius: 14px; box-shadow: 0 18px 48px rgba(0, 0, 0, .4); overflow: hidden; animation: vs-as-in .18s ease-out; }
+.vs-as__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--vs-border); }
+.vs-as__headtext { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.vs-as__title { margin: 0; font-size: 14px; font-weight: 600; }
+.vs-as__badge { font-family: var(--vs-font-mono); font-size: 9.5px; letter-spacing: .04em; color: var(--vs-text-3); border: 1px solid var(--vs-border-control); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.vs-as__close { flex: none; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--vs-text-2); cursor: pointer; }
+.vs-as__close:hover { background: var(--vs-raised); color: var(--vs-text); border-color: var(--vs-border-control); }
+.vs-as__status { margin: 0; padding: 10px 14px; font-size: 12px; line-height: 1.5; color: var(--vs-text-2); background: var(--vs-surface); border-bottom: 1px solid var(--vs-border); border-left: 3px solid var(--vs-accent); }
+.vs-as__log { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; }
+.vs-as__empty { margin: 0; padding: 14px 0; font-size: 12.5px; line-height: 1.5; color: var(--vs-text-3); text-align: center; }
+.vs-as__msgs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.vs-as__msg { display: flex; flex-direction: column; gap: 3px; max-width: 88%; }
+.vs-as__msg.is-user { align-self: flex-end; align-items: flex-end; }
+.vs-as__msg.is-system, .vs-as__msg.is-assistant { align-self: flex-start; }
+.vs-as__meta { margin: 0; display: flex; gap: 8px; font-size: 11px; color: var(--vs-text-3); }
+.vs-as__author { font-weight: 600; color: var(--vs-text-2); }
+.vs-as__bubble { margin: 0; padding: 9px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; background: var(--vs-raised); color: var(--vs-text); border: 1px solid var(--vs-border); }
+.vs-as__msg.is-user .vs-as__bubble { background: var(--vs-accent); color: var(--vs-on-accent); border-color: transparent; border-bottom-right-radius: 4px; }
+.vs-as__msg.is-system .vs-as__bubble { background: var(--vs-surface); border-style: dashed; border-color: var(--vs-border-control); color: var(--vs-text-2); border-bottom-left-radius: 4px; }
+.vs-as__sent { margin: 0; font-size: 11px; color: var(--vs-text-3); }
+.vs-as__sugs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 14px; border-top: 1px solid var(--vs-border); max-height: 124px; overflow-y: auto; }
+.vs-as__sug { text-align: left; border-radius: 999px; padding: 5px 11px; font: inherit; font-size: 11.5px; line-height: 1.3; border: 1px solid var(--vs-border-control); background: transparent; color: var(--vs-text-2); cursor: pointer; }
+.vs-as__sug:hover { background: var(--vs-raised); color: var(--vs-text); }
+.vs-as__form { padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--vs-border); display: flex; flex-direction: column; gap: 6px; }
+.vs-as__row { display: flex; gap: 8px; }
+.vs-as__input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--vs-border-control); background: var(--vs-surface); color: var(--vs-text); font: inherit; font-size: 13px; }
+.vs-as__input::placeholder { color: var(--vs-text-3); }
+.vs-as__input[aria-invalid="true"] { border-color: var(--vs-crit); }
+.vs-as__send { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 0; cursor: pointer; background: var(--vs-accent); color: var(--vs-on-accent); }
+.vs-as__send:hover { filter: brightness(1.08); }
+.vs-as__send:active { transform: scale(.95); }
+.vs-as__hint { margin: 0; font-size: 11.5px; color: var(--vs-crit); }
+.vs-as__close:focus-visible, .vs-as__sug:focus-visible, .vs-as__send:focus-visible, .vs-as__log:focus-visible { outline: 2px solid var(--vs-accent); outline-offset: 2px; }
+.vs-as__input:focus-visible { outline: 2px solid var(--vs-accent); outline-offset: 1px; border-color: var(--vs-accent); }
+
+@keyframes vs-as-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ---------- Tablet e mobile ---------- */
+@media (max-width: 767px) {
+  .vs-notif__panel, .vs-notif.is-compact .vs-notif__panel { position: fixed; left: 12px; right: 12px; top: 60px; width: auto; max-width: 420px; max-height: calc(100dvh - 140px); }
+  .vs-notif__chip, .vs-notif__link { min-height: 32px; }
+  /* Acima da barra inferior e da área segura */
+  .vs-main > .vs-page { padding-bottom: 80px; }
+  /* O cartão do dispositivo no mapa é absoluto (não rola): fica acima da faixa do botão flutuante. */
+  .vs-map__card { bottom: 80px; }
+  .vs-as__fab { right: 14px; bottom: calc(84px + env(safe-area-inset-bottom)); width: 48px; height: 48px; }
+  .vs-as__fab[aria-expanded="true"] { display: none; }
+  .vs-as__scrim { display: block; position: fixed; inset: 0; z-index: 59; background: rgba(0, 0, 0, .45); }
+  .vs-as__panel { left: 0; right: 0; bottom: 0; width: auto; max-width: none; height: min(86dvh, 680px); border-radius: 16px 16px 0 0; border-bottom: 0; }
+  .vs-as__input { font-size: 16px; } /* evita zoom automático no iOS */
+  .vs-as__sug { padding: 7px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vs-as__panel, .vs-notif__panel { animation: none; }
+  .vs-as__fab { transition: none; }
+}
