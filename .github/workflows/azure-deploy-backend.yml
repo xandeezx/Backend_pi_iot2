@@ -16,7 +16,7 @@ jobs:
       - name: Instalar dependências
         run: |
           cd backend
-          npm ci
+          npm install
       - name: Executar testes
         run: |
           cd backend
