@@ -1,0 +1,49 @@
+# Para o repositorio separado do backend (package.json na raiz).
+# A criacao/importacao deste Blueprint faz deploy inicial: exige aprovacao previa.
+services:
+  - type: web
+    name: pi-vale-sensing-api
+    runtime: node
+    rootDir: .
+    numInstances: 1
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --omit=dev --ignore-scripts
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: FRONT_URLS
+        sync: false
+      - key: TRUST_PROXY_HOPS
+        value: '1'
+      - key: BOOTSTRAP_ADMIN
+        value: 'false'
+      - key: MONGO_AUTO_INDEX
+        value: 'false'
+      - key: MONGO_AUTO_CREATE
+        value: 'false'
+      - key: START_BACKGROUND_JOBS
+        value: 'false'
+      - key: SIMULAR
+        value: 'false'
+      - key: SIMULAR_MERCADO
+        value: 'false'
+      - key: ENABLE_LEGACY_HARVEST
+        value: 'false'
+      - key: THINGSPEAK_INTERVALO_SEG
+        value: '20'
+      - key: CLIMAPI_BASE_URL
+        value: https://api.cnptia.embrapa.br/climapi/v1
+      - key: CLIMAPI_CACHE_SEG
+        value: '21600'
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash

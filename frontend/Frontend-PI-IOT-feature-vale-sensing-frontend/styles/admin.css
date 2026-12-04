@@ -1,0 +1,40 @@
+/* Vale Sensing — admin.css: Painel do Administrador (demonstrativo). Somente tokens --vs-*. */
+.vs-adm { padding: 0 32px 32px; display: flex; flex-direction: column; gap: 0; }
+.vs-adm-band { padding: 20px 0; border-bottom: 1px solid var(--vs-divider); display: flex; flex-direction: column; gap: 14px; }
+.vs-adm-band:last-child { border-bottom: 0; }
+.vs-adm-sys { margin: 0; color: var(--vs-text-2); font-size: 14px; }
+.vs-adm-note { margin: 0; color: var(--vs-text-2); font-size: 13px; }
+.vs-adm-stale { margin: 0; color: var(--vs-warn); font-size: 13px; border-left: 3px solid var(--vs-warn); padding-left: 10px; }
+.vs-adm-callout { margin: 16px 0 0; padding: 10px 14px; border-left: 3px solid var(--vs-info); background: var(--vs-raised); color: var(--vs-text); font-size: 14px; }
+.vs-adm-h3 { margin: 6px 0 0; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--vs-text-3); font-weight: 600; }
+.vs-adm-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.vs-adm-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vs-adm-count { margin: 0; font-size: 12px; color: var(--vs-text-3); }
+.vs-adm-actions { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.vs-adm-tag { display: inline-block; font-size: 11px; color: var(--vs-info); border: 1px dashed var(--vs-info); border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
+.vs-adm-dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px 24px; }
+.vs-adm-dl__row { display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid var(--vs-divider); padding-bottom: 8px; }
+.vs-adm-dl dt { font-size: 12px; color: var(--vs-text-3); }
+.vs-adm-dl dd { margin: 0; color: var(--vs-text); font-size: 14px; }
+.vs-adm-events { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.vs-adm-event { display: grid; grid-template-columns: 110px 120px 150px 1fr; gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid var(--vs-divider); font-size: 13px; color: var(--vs-text-2); }
+.vs-adm-event:last-child { border-bottom: 0; }
+.vs-adm-event__t { font-family: var(--vs-font-mono); color: var(--vs-text-3); }
+.vs-adm-event__x { color: var(--vs-text); }
+.vs-adm-event:not(:has(.vs-adm-event__sev)) { grid-template-columns: 110px 1fr; }
+.vs-adm-form { border: 1px solid var(--vs-border-strong); background: var(--vs-elevated); border-radius: var(--vs-r-md); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.vs-adm-form__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vs-adm-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.vs-adm-summary { margin: 0; padding: 8px 12px; border-left: 3px solid var(--vs-crit); color: var(--vs-text); background: var(--vs-raised); font-size: 13px; }
+.vs-adm-modal { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .55); }
+.vs-adm-confirm { width: 100%; max-width: 420px; border: 1px solid var(--vs-warn); border-radius: var(--vs-r-md); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; background: var(--vs-elevated); box-shadow: 0 18px 48px rgba(0, 0, 0, .4); }
+.vs-adm-confirm__title { font-weight: 600; }
+.vs-adm-confirm p { margin: 0; }
+.vs-adm .vs-btn { min-height: 44px; }
+@media (max-width: 767px) {
+  .vs-adm { padding: 0 16px 24px; }
+  .vs-adm-form__grid { grid-template-columns: 1fr; }
+  .vs-adm-event { grid-template-columns: 1fr; }
+  .vs-adm-actions .vs-btn { flex: 1 1 auto; }
+}
+.vs-adm-band.vs-adm-filters { flex-direction: row; }

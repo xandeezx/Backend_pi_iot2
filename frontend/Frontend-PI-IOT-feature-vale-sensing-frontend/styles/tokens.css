@@ -1,0 +1,59 @@
+/* Tokens de tema — fonte: "Tokens de tema · Dark / Light" do handoff.
+   Nenhum componente deve usar hex literal; tudo consome estas variáveis. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --vs-bg: #0e0d0c;
+  --vs-surface: #100f0d;
+  --vs-elevated: #15130f;
+  --vs-raised: #1a1714;
+  --vs-border: #211e1b;
+  --vs-divider: #1d1a17;
+  --vs-border-strong: #2a2521;
+  --vs-border-control: #6b6358;
+  --vs-text: #ede9e3;
+  --vs-text-2: #b7afa5;
+  --vs-text-3: #9a928a;
+  --vs-text-muted: #8a8178;
+  --vs-accent: #d2703a;
+  --vs-on-accent: #0e0d0c;
+  --vs-ok: #6fa97e;
+  --vs-warn: #d9a441;
+  --vs-crit: #d2564b;
+  --vs-info: #5b9dd9;
+  --vs-shadow: rgba(0, 0, 0, 0.4);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --vs-bg: #f5f3ee;
+  --vs-surface: #fbfaf7;
+  --vs-elevated: #ffffff;
+  --vs-raised: #ece8e0;
+  --vs-border: #e2ddd3;
+  --vs-divider: #eae6de;
+  --vs-border-strong: #d6d0c5;
+  --vs-border-control: #8a8176;
+  --vs-text: #1a1714;
+  --vs-text-2: #4a443e;
+  --vs-text-3: #5f5851;
+  --vs-text-muted: #6a625a;
+  --vs-accent: #a84d27;
+  --vs-on-accent: #ffffff;
+  --vs-ok: #37704a;
+  --vs-warn: #8a5d0c;
+  --vs-crit: #b33b31;
+  --vs-info: #2e6ba3;
+  --vs-shadow: rgba(40, 30, 20, 0.12);
+}
+:root {
+  /* hero: texto sobre foto — gradiente escuro nos dois temas */
+  --vs-hero-text: #f3efe9;
+  --vs-hero-label: #e3d9cc;
+  --vs-font-ui: "Instrument Sans", system-ui, sans-serif;
+  --vs-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --vs-r-sm: 6px;
+  --vs-r-md: 10px;
+  --vs-r-lg: 16px;
+}
+:root { --vs-scrim: 10, 9, 8; }
+:root { --vs-hero-shadow: rgba(0, 0, 0, 0.6); }

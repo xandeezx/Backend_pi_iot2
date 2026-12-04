@@ -1,0 +1,29 @@
+name: Deploy Backend - Vale Sensing Azure
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    name: Testes e Deploy Backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Instalar dependências
+        run: |
+          cd backend
+          npm ci
+      - name: Executar testes
+        run: |
+          cd backend
+          npm test --if-present
+      - name: Deploy para Azure Web App (Backend)
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'api-vale-sensing-prod'
+          publish-profile: ${{ secrets.AZURE_BACKEND_PUBLISH_PROFILE }}
+          package: './backend'

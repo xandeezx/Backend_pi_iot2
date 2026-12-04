@@ -1,0 +1,65 @@
+/* Vale Sensing — navegação por perfil, seletor de perfil demonstrativo e faixa de aviso. Só tokens --vs-* para cor.
+   Carregado depois de app.css: sobrescreve apenas o necessário para acomodar o seletor no cabeçalho. */
+
+/* ---------- Sidebar: grupos (Painel do perfil + Operação) ---------- */
+.vs-sidebar__body { flex: 1; min-height: 0; overflow-y: auto; padding: 2px; margin: 0 -2px; }
+.vs-sidebar__group + .vs-sidebar__group { margin-top: 16px; }
+.vs-sidebar__title { padding: 0 10px 6px; font-family: var(--vs-font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--vs-text-muted); }
+
+/* ---------- Cabeçalho: ações (perfil + tema) ---------- */
+.vs-pageheader { padding-right: 376px; }
+/* Com o botão "voltar", reserva espaço para o seletor mais largo (rótulo "Administrador"). */
+.vs-pageheader.has-back { padding-right: 408px; }
+.vs-pageheader__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vs-pageheader__actions { position: absolute; right: 32px; top: 22px; display: flex; align-items: center; gap: 8px; }
+.vs-pageheader__actions .vs-pageheader__toggle { position: static; }
+
+/* ---------- Seletor de perfil ---------- */
+.vs-profile-sw { position: relative; flex: none; }
+.vs-profile-sw__btn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 8px; cursor: pointer; background: transparent; border: 1px solid var(--vs-border-strong); color: var(--vs-text-2); font-size: 12px; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+.vs-profile-sw__btn:hover { background: var(--vs-raised); color: var(--vs-text); border-color: var(--vs-border-control); }
+.vs-profile-sw__text { display: inline-flex; align-items: center; gap: 8px; }
+.vs-profile-sw__name { font-weight: 600; white-space: nowrap; }
+.vs-profile-sw__tag { font-family: var(--vs-font-mono); font-size: 9.5px; letter-spacing: .04em; color: var(--vs-text-3); border: 1px solid var(--vs-border-control); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.vs-profile-sw__panel { position: absolute; z-index: 40; right: 0; top: calc(100% + 6px); width: 320px; max-width: calc(100vw - 24px); background: var(--vs-elevated); border: 1px solid var(--vs-border-strong); border-radius: 12px; padding: 8px; box-shadow: 0 20px 40px var(--vs-shadow); }
+.vs-profile-sw__title { padding: 6px 8px 8px; font-family: var(--vs-font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--vs-text-muted); }
+.vs-profile-sw__list { display: flex; flex-direction: column; gap: 2px; }
+.vs-profile-sw__opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: 8px 10px 8px 12px; border: 0; border-left: 2px solid transparent; border-radius: 8px; background: transparent; color: var(--vs-text-2); text-align: left; cursor: pointer; font-size: 13px; }
+.vs-profile-sw__opt:hover { background: var(--vs-raised); color: var(--vs-text); }
+.vs-profile-sw__opt[aria-current="true"] { background: var(--vs-raised); color: var(--vs-text); border-left-color: var(--vs-accent); }
+.vs-profile-sw__opt-name { font-weight: 600; }
+.vs-profile-sw__opt-desc { font-size: 11.5px; line-height: 1.35; color: var(--vs-text-3); }
+.vs-profile-sw__note { margin-top: 6px; padding: 10px 10px 4px; border-top: 1px solid var(--vs-border); font-size: 11.5px; line-height: 1.45; color: var(--vs-text-3); }
+
+/* ---------- Faixa de aviso dos painéis ---------- */
+.vs-panel-notice { flex: none; padding: 7px 36px; font-size: 11.5px; line-height: 1.4; color: var(--vs-text-3); background: var(--vs-surface); border-bottom: 1px solid var(--vs-border); }
+
+/* ---------- Placeholder das rotas novas ---------- */
+.vs-placeholder { padding: 36px; color: var(--vs-text-3); font-size: 13px; }
+
+/* ---------- Tablet 768–1199: rail 64px ---------- */
+@media (max-width: 1199px) and (min-width: 768px) {
+  .vs-sidebar__body { overflow: visible; padding: 0; margin: 0; }
+  .vs-sidebar__title { display: none; }
+  .vs-sidebar__group + .vs-sidebar__group { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--vs-border); }
+  .vs-pageheader { padding-right: 376px; }
+  .vs-pageheader.has-back { padding-right: 384px; }
+  .vs-panel-notice { padding-left: 28px; padding-right: 28px; }
+}
+
+/* ---------- Mobile ≤767 ---------- */
+@media (max-width: 767px) {
+  .vs-panel-notice { padding: 7px 18px; }
+  .vs-mheader .vs-mheader__toggle { margin-left: 0; }
+  .vs-mheader__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vs-mheader__title ~ .vs-mheader__profile { margin-left: auto; }
+  .vs-profile-sw.is-compact .vs-profile-sw__btn { height: 44px; min-width: 44px; padding: 0 8px; gap: 6px; }
+  .vs-profile-sw.is-compact .vs-profile-sw__text { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .vs-profile-sw.is-compact .vs-profile-sw__name { font-size: 11.5px; line-height: 1.1; }
+  .vs-profile-sw.is-compact .vs-profile-sw__tag { border: 0; padding: 0; font-size: 8.5px; line-height: 1.1; letter-spacing: 0; }
+  .vs-profile-sw.is-compact .vs-profile-sw__panel { position: fixed; left: 12px; right: 12px; top: 60px; width: auto; max-width: 380px; }
+  .vs-profile-sw__opt { min-height: 48px; }
+  .vs-mnav__sheet { max-height: calc(100dvh - 140px); overflow-y: auto; }
+  .vs-mnav__sheet-title { padding: 8px 14px 2px; font-family: var(--vs-font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--vs-text-muted); }
+  .vs-mnav__sheet-sep { display: block; height: 1px; margin: 4px 8px; background: var(--vs-border); }
+}

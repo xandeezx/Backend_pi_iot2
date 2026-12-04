@@ -1,0 +1,16 @@
+.env*
+.local
+.git
+.vercel
+node_modules
+.next
+reports
+coverage
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+private
+dados-privados

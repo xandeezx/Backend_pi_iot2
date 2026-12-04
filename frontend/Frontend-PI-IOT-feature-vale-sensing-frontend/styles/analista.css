@@ -1,0 +1,22 @@
+/* Vale Sensing — analista.css: Painel do Analista (/analista/**). Só tokens --vs-*. */
+.vs-an { display: flex; flex-direction: column; gap: 0; padding: 0 36px 40px; max-width: 1280px; }
+.vs-an-notice { margin: 16px 0 0; padding: 8px 12px; font-size: 12px; line-height: 1.5; color: var(--vs-text-2); border: 1px solid var(--vs-border); border-left: 3px solid var(--vs-info); border-radius: 4px; }
+.vs-an-filters { display: flex; flex-wrap: wrap; gap: 14px 30px; padding: 16px 0; border-bottom: 1px solid var(--vs-border); }
+.vs-an-filters__group { display: flex; flex-direction: column; gap: 8px; }
+.vs-an-filters__label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--vs-text-3); }
+.vs-an-filters__opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.vs-an-filters__help, .vs-an-help { flex-basis: 100%; margin: 0; font-size: 12px; line-height: 1.5; color: var(--vs-text-2); }
+.vs-an-band { padding: 20px 0; border-bottom: 1px solid var(--vs-border); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.vs-an-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; }
+.vs-an-split > .vs-an-band { min-width: 0; }
+.vs-an-link { margin: 0; font-size: 12px; }
+.vs-an-link a, .vs-an-shortcuts a { color: var(--vs-accent); }
+.vs-an-shortcuts { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 20px 0 0; font-size: 13px; }
+.vs-an-shortcuts a { display: inline-flex; align-items: center; min-height: 44px; }
+.vs-an-stale { margin: 0; padding: 6px 10px; font-size: 12px; color: var(--vs-warn); border: 1px solid var(--vs-warn); border-radius: 4px; }
+.vs-an-error { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; border: 1px solid var(--vs-crit); border-radius: 4px; font-size: 13px; color: var(--vs-text); }
+.vs-an-error p { margin: 0; }
+.vs-an-how { padding: 16px 0; font-size: 13px; color: var(--vs-text-2); }
+.vs-an-how summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--vs-text); }
+@media (max-width: 1023px) { .vs-an { padding: 0 28px 32px; } .vs-an-split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) { .vs-an { padding: 0 16px 32px; } .vs-an-filters { gap: 12px 20px; } }

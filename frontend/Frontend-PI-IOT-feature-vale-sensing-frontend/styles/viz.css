@@ -1,0 +1,194 @@
+/* Componentes compartilhados da Fase 1 (viz). Somente tokens --vs-*; classes com prefixo vs-.
+   Breakpoints iguais ao app.css: tablet 768–1199, mobile ≤767. */
+
+/* ---------- tons (consumidos como --tone) ---------- */
+.vs-tn[data-tone="accent"] { --tone: var(--vs-accent); }
+.vs-tn[data-tone="info"] { --tone: var(--vs-info); }
+.vs-tn[data-tone="warn"] { --tone: var(--vs-warn); }
+.vs-tn[data-tone="ok"] { --tone: var(--vs-ok); }
+.vs-tn[data-tone="crit"] { --tone: var(--vs-crit); }
+.vs-tn[data-tone="muted"] { --tone: var(--vs-text-muted); }
+
+/* ---------- DemoTag ---------- */
+.vs-demo { display: inline-flex; align-items: center; font-family: var(--vs-font-mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--vs-info); border: 1px dashed var(--vs-info); border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
+
+/* ---------- ChipLink ---------- */
+.vs-chiplink { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* ---------- SectionHeader ---------- */
+.vs-sh { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding: 0 0 12px; }
+.vs-sh__text { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.vs-sh__title { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.vs-sh__h { margin: 0; font-size: 15px; font-weight: 600; color: var(--vs-text); }
+.vs-sh--sub .vs-sh__h { font-size: 13px; }
+.vs-sh__sub { font-size: 12px; color: var(--vs-text-3); max-width: 70ch; }
+.vs-sh__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; min-width: 0; }
+
+/* ---------- Campos de formulário ---------- */
+.vs-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.vs-field__label { font-size: 12px; font-weight: 500; color: var(--vs-text-2); }
+.vs-field__label[data-required="true"]::after { content: " *"; color: var(--vs-crit); }
+.vs-field__hint { font-size: 11.5px; color: var(--vs-text-3); }
+.vs-field__control { width: 100%; max-width: 420px; background: var(--vs-surface); border: 1px solid var(--vs-border-control); border-radius: 7px; padding: 9px 11px; font-size: 13px; color: var(--vs-text); }
+.vs-field__control::placeholder { color: var(--vs-text-muted); }
+.vs-field__control:focus-visible { outline: 2px solid var(--vs-accent); outline-offset: 1px; border-color: var(--vs-accent); }
+.vs-field__control[aria-invalid="true"] { border-color: var(--vs-crit); }
+.vs-field__control:disabled { opacity: .6; cursor: not-allowed; }
+.vs-field__select { appearance: auto; }
+.vs-field__error { font-size: 12px; color: var(--vs-crit); font-weight: 500; }
+.vs-fa { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+
+/* ---------- MetricStrip ---------- */
+.vs-mstrip { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); padding: 0 8px; border-bottom: 1px solid var(--vs-border); }
+
+/* ---------- Legend ---------- */
+.vs-lg { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 11.5px; color: var(--vs-text-3); align-items: center; }
+.vs-lg__item { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.vs-lg__sw { --tone: var(--vs-text-muted); flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 12px; color: var(--tone); font-family: var(--vs-font-mono); font-size: 11px; font-weight: 700; line-height: 1; }
+.vs-lg__sw[data-shape="line"]::before { content: ""; width: 18px; border-top: 2.5px solid var(--tone); }
+.vs-lg__sw[data-shape="dashed"]::before { content: ""; width: 18px; border-top: 2.5px dashed var(--tone); }
+.vs-lg__sw[data-shape="dot"]::before { content: ""; width: 18px; border-top: 3px dotted var(--tone); }
+.vs-lg__sw[data-shape="square"]::before { content: ""; width: 10px; height: 10px; background: var(--tone); border: 1.5px solid var(--tone); border-radius: 2px; }
+.vs-lg__sw[data-shape="square"][data-pattern="outline"]::before { background: transparent; }
+.vs-lg__sw[data-shape="square"][data-pattern="hatch"]::before { background: repeating-linear-gradient(45deg, var(--tone) 0 2px, transparent 2px 4px); }
+.vs-lg__sw[data-shape="diamond"]::before { content: ""; width: 8px; height: 8px; background: var(--tone); transform: rotate(45deg); }
+.vs-lg__sw[data-shape="triangle"]::before { content: ""; width: 10px; height: 9px; background: var(--tone); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* ---------- MultiLineChart ---------- */
+.vs-vchart { --chart-h: 260px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.vs-vchart[data-size="sm"] { --chart-h: 170px; }
+.vs-vchart[data-size="lg"] { --chart-h: 320px; }
+.vs-vchart__row { display: flex; gap: 10px; min-width: 0; }
+.vs-vchart__yaxis { position: relative; width: 34px; flex: none; height: var(--chart-h); font-family: var(--vs-font-mono); font-size: 10px; color: var(--vs-text-muted); }
+.vs-vchart__yaxis span { position: absolute; right: 0; transform: translateY(-50%); }
+.vs-vchart__plot { position: relative; flex: 1; min-width: 0; height: var(--chart-h); touch-action: pan-y; border-radius: 2px; }
+.vs-vchart__plot svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.vs-vchart__state { height: var(--chart-h); }
+.vs-vchart__state > * { height: 100%; min-height: 0 !important; margin: 0; }
+.vs-vchart__xaxis { display: flex; justify-content: space-between; gap: 4px; font-family: var(--vs-font-mono); font-size: 10px; color: var(--vs-text-muted); padding-left: 44px; }
+.vs-vchart__fc { position: absolute; bottom: 4px; right: 4px; font-family: var(--vs-font-mono); font-size: 10px; color: var(--vs-info); white-space: nowrap; pointer-events: none; }
+.vs-vchart__pt { --tone: var(--vs-accent); position: absolute; width: 9px; height: 9px; transform: translate(-50%, -50%); background: var(--tone); border-radius: 50%; pointer-events: none; }
+.vs-vchart__pt[data-shape="square"] { border-radius: 1px; }
+.vs-vchart__pt[data-shape="triangle"] { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; width: 11px; height: 10px; }
+.vs-vchart__pt[data-shape="diamond"] { border-radius: 0; transform: translate(-50%, -50%) rotate(45deg); }
+.vs-vchart__pt.is-hover { box-shadow: 0 0 0 2px var(--vs-bg); }
+.vs-vchart__anom { --tone: var(--vs-crit); position: absolute; width: 13px; height: 13px; transform: translate(-50%, -50%) rotate(45deg); background: var(--vs-bg); border: 2.5px solid var(--tone); pointer-events: none; }
+.vs-vchart__tip { --tw: min(230px, 100%); position: absolute; z-index: 5; top: 6px; width: var(--tw); left: clamp(calc(var(--tw) / 2), var(--x), calc(100% - var(--tw) / 2)); transform: translateX(-50%); background: var(--vs-elevated); border: 1px solid var(--vs-border-strong); border-radius: 7px; padding: 8px 11px; box-shadow: 0 8px 20px var(--vs-shadow); pointer-events: none; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--vs-text); }
+.vs-vchart__tipt { font-family: var(--vs-font-mono); font-size: 10px; color: var(--vs-text-muted); }
+.vs-vchart__tipr { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.vs-vchart__tipr .vs-lg__sw { width: 16px; }
+.vs-vchart__tipl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--vs-text-2); }
+.vs-vchart__tipv { font-family: var(--vs-font-mono); font-size: 12px; white-space: nowrap; }
+.vs-vchart__tipa { color: var(--vs-crit); font-size: 11px; }
+
+/* ---------- BarChart ---------- */
+.vs-bars { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.vs-bars__plot { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.vs-bars__group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.vs-bars__cat { font-size: 12px; font-weight: 600; color: var(--vs-text); }
+.vs-bars__set { display: flex; flex-direction: column; gap: 5px; }
+.vs-bars__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.vs-bars__ser { font-size: 11px; color: var(--vs-text-3); min-width: 48px; }
+.vs-bars__track { height: 14px; background: var(--vs-raised); border-radius: 3px; overflow: hidden; display: block; }
+.vs-bars__fill { --tone: var(--vs-accent); display: block; height: 100%; width: var(--p); background: var(--tone); border-radius: 3px; border: 1.5px solid var(--tone); }
+.vs-bars__fill[data-pattern="hatch"] { background: repeating-linear-gradient(45deg, var(--tone) 0 3px, transparent 3px 6px); }
+.vs-bars__fill[data-pattern="outline"] { background: transparent; }
+.vs-bars__val { font-family: var(--vs-font-mono); font-size: 11.5px; color: var(--vs-text); white-space: nowrap; min-width: 64px; text-align: right; }
+.vs-bars[data-orientation="vertical"] .vs-bars__plot { flex-direction: row; align-items: flex-end; gap: 18px; overflow-x: auto; padding-bottom: 4px; }
+.vs-bars[data-orientation="vertical"] .vs-bars__group { flex: 1 0 auto; min-width: 72px; align-items: center; }
+.vs-bars[data-orientation="vertical"] .vs-bars__cat { order: 2; text-align: center; }
+.vs-bars[data-orientation="vertical"] .vs-bars__set { flex-direction: row; align-items: flex-end; gap: 6px; height: 200px; }
+.vs-bars[data-orientation="vertical"] .vs-bars__row { display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-start; gap: 4px; height: 100%; width: 54px; }
+.vs-bars[data-orientation="vertical"] .vs-bars__ser { display: none; }
+.vs-bars[data-orientation="vertical"] .vs-bars__track { width: 100%; flex: 1; display: flex; align-items: flex-end; }
+.vs-bars[data-orientation="vertical"] .vs-bars__fill { width: 100%; height: var(--p); }
+.vs-bars[data-orientation="vertical"] .vs-bars__val { min-width: 0; font-size: 10.5px; }
+
+/* ---------- WindowTimeline ---------- */
+.vs-wt { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.vs-wt__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; font-size: 11.5px; color: var(--vs-text-3); }
+.vs-wt__win { display: inline-flex; align-items: center; gap: 8px; font-family: var(--vs-font-mono); }
+.vs-wt__winbar { width: 18px; border-top: 4px solid var(--vs-accent); }
+.vs-wt__demo { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.vs-wt__scroll { position: relative; overflow-x: auto; max-width: 100%; border: 1px solid var(--vs-border); border-radius: 8px; }
+.vs-wt__list { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; min-width: 100%; }
+.vs-wt__day { --tone: var(--vs-text-muted); flex: 1 0 auto; min-width: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px 8px; border-left: 1px solid var(--vs-border); border-top: 4px solid transparent; }
+.vs-wt__day:first-child { border-left: 0; }
+.vs-wt__day[data-window="true"] { border-top-color: var(--vs-accent); background: var(--vs-raised); }
+.vs-wt__icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1.5px solid var(--tone); border-radius: 50%; color: var(--tone); font-family: var(--vs-font-mono); font-size: 13px; font-weight: 700; line-height: 1; }
+.vs-wt__date { font-family: var(--vs-font-mono); font-size: 10.5px; color: var(--vs-text-3); white-space: nowrap; }
+.vs-wt__empty { padding: 16px; font-size: 12px; color: var(--vs-text-3); }
+
+/* ---------- DataTable ---------- */
+.vs-dt { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.vs-dt__wrap { overflow-x: auto; max-width: 100%; }
+.vs-dt__table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.vs-dt__table th { text-align: left; font-family: var(--vs-font-mono); font-size: 9.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--vs-text-muted); padding: 10px 12px; border-bottom: 1px solid var(--vs-border-strong); white-space: nowrap; }
+.vs-dt__table td { padding: 11px 12px; border-bottom: 1px solid var(--vs-divider); color: var(--vs-text-2); vertical-align: middle; }
+.vs-dt__table tbody tr:hover { background: var(--vs-raised); }
+.vs-dt__sort { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 4px 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
+.vs-dt__sort:hover { color: var(--vs-text); }
+.vs-dt__arrow { font-size: 9px; }
+.vs-dt__table th[aria-sort="ascending"], .vs-dt__table th[aria-sort="descending"] { color: var(--vs-text); }
+.vs-dt__rowlink { background: none; border: 0; padding: 0; font: inherit; color: var(--vs-text); font-weight: 500; text-align: left; cursor: pointer; text-decoration: none; }
+.vs-dt__rowlink:hover { color: var(--vs-accent); text-decoration: underline; }
+.vs-dt__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.vs-dt__count { font-family: var(--vs-font-mono); font-size: 11px; color: var(--vs-text-3); }
+.vs-dt__msort { display: none; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199px) and (min-width: 768px) {
+  .vs-vchart { --chart-h: 220px; }
+  .vs-vchart[data-size="sm"] { --chart-h: 150px; }
+  .vs-vchart[data-size="lg"] { --chart-h: 280px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .vs-sh { align-items: flex-start; flex-direction: column; }
+  .vs-sh__actions { width: 100%; }
+  .vs-field__control { font-size: 16px; max-width: none; min-height: 44px; }
+  .vs-fa { flex-direction: column-reverse; }
+  .vs-fa .vs-btn { width: 100%; min-height: 44px; }
+  .vs-chiplink { min-height: 44px; }
+
+  .vs-mstrip { grid-template-columns: 1fr 1fr; gap: 1px; background: var(--vs-border); padding: 0; }
+  .vs-mstrip > .vs-metric { background: var(--vs-bg); border-left: 0; }
+  .vs-mstrip > .vs-metric:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  .vs-vchart { --chart-h: 180px; }
+  .vs-vchart[data-size="sm"] { --chart-h: 130px; }
+  .vs-vchart[data-size="lg"] { --chart-h: 220px; }
+  .vs-vchart__yaxis { display: none; }
+  .vs-vchart__row { gap: 0; }
+  .vs-vchart__xaxis { padding-left: 0; font-size: 9.5px; }
+  .vs-vchart__fc { font-size: 9px; }
+  .vs-vchart__plot { min-height: 44px; }
+
+  .vs-bars__row { grid-template-columns: auto minmax(0, 1fr); }
+  .vs-bars__val { grid-column: 1 / -1; text-align: left; min-width: 0; }
+  .vs-bars[data-orientation="vertical"] .vs-bars__row { display: flex; }
+  .vs-bars__ser { min-width: 40px; }
+
+  .vs-wt__day { min-width: 56px; }
+
+  /* DataTable: cartões empilhados */
+  .vs-dt__msort { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px; }
+  .vs-dt__msortl { flex-basis: 100%; font-size: 12px; font-weight: 500; color: var(--vs-text-2); }
+  .vs-dt__msort .vs-field__control { flex: 1; min-width: 0; }
+  .vs-dt__msort .vs-btn { min-height: 44px; }
+  .vs-dt__wrap { overflow: visible; }
+  .vs-dt__table, .vs-dt__table tbody, .vs-dt__table tr, .vs-dt__table td { display: block; width: 100%; }
+  .vs-dt__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .vs-dt__table tbody { display: flex; flex-direction: column; gap: 8px; }
+  .vs-dt__table tr { border: 1px solid var(--vs-border); border-radius: 8px; padding: 4px 0; background: var(--vs-surface); }
+  .vs-dt__table td { display: grid; grid-template-columns: minmax(84px, 38%) minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 0; text-align: left !important; overflow-wrap: anywhere; }
+  .vs-dt__table td[data-label]:not([data-label=""])::before { content: attr(data-label); font-family: var(--vs-font-mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--vs-text-muted); }
+  .vs-dt__table td[data-label=""] { display: block; }
+  .vs-dt__rowlink { min-height: 44px; display: inline-flex; align-items: center; }
+  .vs-dt__table tbody tr:hover { background: var(--vs-surface); }
+  .vs-dt__foot .vs-pagination { flex-wrap: wrap; }
+}
+
+/* Texto de comparação longo (ex.: "1,4 °C mais fria que o período anterior") quebra linha dentro da coluna. */
+.vs-mstrip .vs-metric__delta { white-space: normal; overflow-wrap: anywhere; text-align: right; }
